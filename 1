@@ -1,0 +1,38 @@
+#include <iostream>
+using namespace std;
+
+// Define the structure Item
+struct Item {
+    int id;        // Item ID
+    float cost;    // Item cost
+};
+
+int main() {
+    // Declare an array of 6 Item structures
+    Item items[6] = {
+        {1, 45.50},   // Item 1
+        {2, 120.75},  // Item 2
+        {3, 25.30},   // Item 3
+        {4, 70.20},   // Item 4
+        {},   // Item 5
+        {}    // Item 6
+    };
+   
+    // Iterate through the array using a for loop
+    for (int i = 0; i < 6; i++) {
+        // If the cost of the item is greater than 50.00, display the details
+        if (items[i].cost > 50.00) {
+            cout << "Item ID: " << items[i].id << ", Cost: $" << items[i].cost << endl;
+        }
+    }
+
+    return 0;
+}
+
+
+	
+
+
+
+	
+

@@ -1,0 +1,43 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+// Define the SalesRecord structure
+struct SalesRecord {
+    string month;
+    float amount;
+};
+
+int main() {
+    // Declare an array of 12 SalesRecord structures (representing a year)
+    SalesRecord sales[12];
+
+    // Read the month name and sales amount for each of the 12 months
+    for (int i = 0; i < 12; i++) {
+        cout << "Enter sales for " << "Month " << i + 1 << " (Month name and Amount): ";
+        cin >> sales[i].month >> sales[i].amount;
+    }
+
+    // Initialize variables to find the month with max and min sales
+    string maxMonth, minMonth;
+    float maxAmount = sales[0].amount, minAmount = sales[0].amount;
+
+    // Iterate through the array once to find max and min sales
+    for (int i = 1; i < 12; i++) {
+        if (sales[i].amount > maxAmount) {
+            maxAmount = sales[i].amount;
+            maxMonth = sales[i].month;
+        }
+        if (sales[i].amount < minAmount) {
+            minAmount = sales[i].amount;
+            minMonth = sales[i].month;
+        }
+    }
+
+    // Display the results
+    cout << "Month with maximum sales: " << maxMonth << " ($" << maxAmount << ")" << endl;
+    cout << "Month with minimum sales: " << minMonth << " ($" << minAmount << ")" << endl;
+
+    return 0;
+}
+
